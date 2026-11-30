@@ -130,7 +130,7 @@ Description:
 Author: zqbb
 Name: Hello 120Hz
 Icon: https://ynyy.xbcxbc.cn/icons/cn.zqbb.fix120hz.obf.png?v=0117a4fc
-SileoDepiction: https://ynyy.xbcxbc.cn/depictions/cn.zqbb.fix120hz.obf.json?v=ce967493r2
+SileoDepiction: https://ynyy.xbcxbc.cn/depictions/cn.zqbb.fix120hz.obf.json?v=225c2b9br2
 
 Package: cn.zqbb.hello.bundleid
 Version: 1.6.1-5
@@ -904,3 +904,4 @@ Name: Pulse
 Icon: https://ynyy.xbcxbc.cn/CydiaIcon.png?v=5e7b01ab
 Section: 实用插件
 SileoDepiction: https://ynyy.xbcxbc.cn/depictions/xiaocai.luping.roothide.json?v=1ee3688er2
+
