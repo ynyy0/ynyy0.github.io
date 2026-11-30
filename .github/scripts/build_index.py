@@ -618,7 +618,7 @@ def main():
                         new_tabs.append({
                             "class": "DepictionStackView",
                             "tabname": title,
-                            "views": desc_views(content or name) + pkg_info_views(package, lines) + [
+                            "views": desc_views(content or package) + pkg_info_views(package, lines) + [
                                 {"class": "DepictionSpacerView", "spacing": 12},
                                 {"class": "DepictionSeparatorView"}]
                         })
@@ -628,10 +628,10 @@ def main():
                     # 页签高亮色由根 tintColor 全局控制（逐页签不同色做不到），
                     # 取 panel_tabs 里第一个非空 color（App 里改的页签色），没有才回退标准蓝。
                     tint = ''
-                    for _t in tabs_override:
-                        _c = str(_t.get('color') or '').strip()
-                        if re.fullmatch(r'#[0-9A-Fa-f]{6}', _c):
-                            tint = _c
+                    for t in tabs_override:
+                        c = str(t.get('color') or '').strip()
+                        if re.fullmatch(r'#[0-9A-Fa-f]{6}', c):
+                            tint = c
                             break
                     if not tint:
                         tint = '#27BEF5'
@@ -652,7 +652,7 @@ def main():
                 "tabs": [{
                     "class": "DepictionStackView",
                     "tabname": "详情",
-                    "views": desc_views(desc_line or name) + pkg_info_views(package, lines) + [
+                    "views": desc_views(desc_line or package) + pkg_info_views(package, lines) + [
                         {"class": "DepictionSpacerView", "spacing": 12},
                         {"class": "DepictionSeparatorView"}
                     ]
