@@ -510,9 +510,47 @@ def main():
         if not any(line.startswith('Section: ') for line in lines):
             lines.append('Section: 未分类')
         # 索引必须带 Architecture：管理台的架构兼容过滤（与 Sileo 同规则）依赖这个字段。
-        # dpkg-scanpackages 正常会输出；缺失时按当前主流 64 位补齐，避免整包被误判为不可安装。
-        if not any(line.startswith('Architecture: ') for line in lines):
-            lines.append('Architecture: iphoneos-arm64')
+        # 与 CF reindex 对齐：不只看有没有，还要校验并修正错位值——源站 control 里常出现
+        # Architecture 变成 "1.3.0"、Version 变成 "120Hz" 之类，Sileo 遇到不认识的架构
+        # 会直接忽略整包（表现为「App 显示 47 个、商店只有 46 个」）。
+        VALID_ARCH = {'iphoneos-arm', 'iphoneos-arm64', 'iphoneos-arm64e',
+                      'darwin-arm64', 'all'}
+
+        def norm_arch(raw, file_path):
+            a = str(raw or '').strip()
+            if a in VALID_ARCH:
+                return a
+            if a == 'arm64e':
+                return 'iphoneos-arm64e'
+            if a == 'arm64':
+                return 'iphoneos-arm64'
+            fn = str(file_path or '').split('/')[-1]
+            if re.search(r'iphoneos-arm64e|(^|[_-])arm64e([_.\-]|$)', fn, re.I):
+                return 'iphoneos-arm64e'
+            return 'iphoneos-arm64'
+
+        def norm_version(raw, file_path):
+            v = str(raw or '').strip()
+            if v and v[0].isdigit() and ' ' not in v:
+                return v
+            fn = str(file_path or '').split('/')[-1]
+            parts = fn.replace('.deb', '').replace('.DEB', '').split('_')
+            if len(parts) >= 2 and parts[1] and parts[1][0].isdigit():
+                return parts[1]
+            return v or '0.0'
+
+        cur_arch = next((line.split(':', 1)[1].strip() for line in lines
+                         if line.startswith('Architecture: ')), '')
+        cur_ver = next((line.split(':', 1)[1].strip() for line in lines
+                        if line.startswith('Version: ')), '')
+        fixed_arch = norm_arch(cur_arch, filename)
+        fixed_ver = norm_version(cur_ver, filename)
+        if fixed_arch != cur_arch:
+            lines = [line for line in lines if not line.startswith('Architecture: ')]
+            lines.append('Architecture: ' + fixed_arch)
+        if fixed_ver != cur_ver and cur_ver:
+            lines = [line for line in lines if not line.startswith('Version: ')]
+            lines.append('Version: ' + fixed_ver)
         # 管理台写入的显示名 / 描述 / 分类覆盖：
         # 路径键保存「同包名多变体」各自的设置，包名键是用户在管理台编辑后的最新意图。
         # 两者合并，同名字段由包名键覆盖——否则编辑分类/作者会被旧的路径键永久盖住。
@@ -529,8 +567,11 @@ def main():
             lines = [line for line in lines if not line.startswith('Description: ')]
             lines.append('Description: ' + strip_btn_tokens(ov['description']))
         if ov.get('author'):
+            # 与 CF 一致：Author 和 Maintainer 都写，Sileo 详情页「维护者」才有值
             lines = [line for line in lines if not line.startswith('Author: ')]
             lines.append('Author: ' + str(ov['author']))
+            lines = [line for line in lines if not line.startswith('Maintainer: ')]
+            lines.append('Maintainer: ' + str(ov['author']))
         # 管理台里把插件移动到某个分类目录后，源索引的 Section 同步改成该分类
         if ov.get('section'):
             lines = [line for line in lines if not line.startswith('Section: ')]
