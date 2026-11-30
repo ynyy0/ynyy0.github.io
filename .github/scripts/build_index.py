@@ -444,28 +444,6 @@ def desc_views(md):
         spaced.append(v)
     return spaced
 
-def pkg_info_views(package, lines):
-    """详情页底部的「包信息」区块：包名 + 架构 + 版本 + 大小。
-
-    Sileo 自己会在最底部打一行很淡的灰字（文件名/架构），又小又糊，
-    这里改成正式的一块信息区：包名用等宽代码样式做视觉锚点，下面一行元信息。
-    纯 Markdown 实现，App 端解析同一份内容自然一致，不用两端各写一套排版。
-    """
-    def field(key):
-        p = key + ': '
-        return next((l[len(p):].strip() for l in lines if l.startswith(p)), '')
-
-    arch = field('Architecture')
-    # 版本、大小详情页顶部已有（「插件包大小 · xxx」+「版本 xxx」），这里只补包名 + 架构
-    meta = [arch] if arch else []
-    md = '**包信息**\n\n`%s`' % package
-    if meta:
-        md += '\n\n' + ' 　·　 '.join(meta)
-    return [
-        {"class": "DepictionSpacerView", "spacing": 12},
-        {"class": "DepictionMarkdownView", "markdown": md, "useSpacing": True},
-    ]
-
 
 def main():
     meta = load_meta()
@@ -600,7 +578,7 @@ def main():
                             tab['tabname'] = '插件简介'
                             changed = True
                         if override_desc:
-                            new_views = desc_views(desc_line) + pkg_info_views(package, lines) + \
+                            new_views = desc_views(desc_line) + \
                                 [{"class": "DepictionSpacerView", "spacing": 12},
                                  {"class": "DepictionSeparatorView"}]
                             if tab.get('views') != new_views:
@@ -628,7 +606,7 @@ def main():
                         new_tabs.append({
                             "class": "DepictionStackView",
                             "tabname": title,
-                            "views": vs + pkg_info_views(package, lines) + [
+                            "views": vs + [
                                 {"class": "DepictionSpacerView", "spacing": 12},
                                 {"class": "DepictionSeparatorView"}]
                         })
@@ -662,7 +640,7 @@ def main():
                 "tabs": [{
                     "class": "DepictionStackView",
                     "tabname": "详情",
-                    "views": desc_views(desc_line or package) + pkg_info_views(package, lines) + [
+                    "views": desc_views(desc_line or package) + [
                         {"class": "DepictionSpacerView", "spacing": 12},
                         {"class": "DepictionSeparatorView"}
                     ]
