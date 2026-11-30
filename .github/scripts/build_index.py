@@ -1,4 +1,4 @@
-# script version v2.55 (cloud push test)
+# script version v2.56 (cloud push test)
 # -*- coding: utf-8 -*-
 """Build the APT Packages index from debs/.
 Shared by .github/workflows/release.yml (commits the result back to the repo)
@@ -26,8 +26,8 @@ def strip_btn_tokens(s):
     if cut >= 0:
         t = t[:cut].strip()
     return t
-ICON_BASE = 'https://ynyy.xbcxbc.cn/icons/'
-DEFAULT_ICON = 'https://ynyy.xbcxbc.cn/CydiaIcon.png'
+ICON_BASE = 'https://ynyy0.github.io/icons/'
+DEFAULT_ICON = 'https://ynyy0.github.io/CydiaIcon.png'
 META_FILE = ROOT / 'repo-meta.json'
 SITE_BASE = ICON_BASE[:-len('/icons/')] if ICON_BASE.endswith('/icons/') else ICON_BASE
 
@@ -625,9 +625,16 @@ def main():
                     if cur.get('tabs') != new_tabs:
                         cur['tabs'] = new_tabs
                         changed = True
-                    # 页签高亮色统一用我们的标准蓝（Sileo 由根 tintColor 全局控制，
-                    # 逐页签不同色做不到）；上传/拉取都自动套用，不继承插件自带颜色。
-                    tint = '#27BEF5'
+                    # 页签高亮色由根 tintColor 全局控制（逐页签不同色做不到），
+                    # 取 panel_tabs 里第一个非空 color（App 里改的页签色），没有才回退标准蓝。
+                    tint = ''
+                    for _t in tabs_override:
+                        _c = str(_t.get('color') or '').strip()
+                        if re.fullmatch(r'#[0-9A-Fa-f]{6}', _c):
+                            tint = _c
+                            break
+                    if not tint:
+                        tint = '#27BEF5'
                     if cur.get('tintColor') != tint:
                         cur['tintColor'] = tint
                         changed = True
