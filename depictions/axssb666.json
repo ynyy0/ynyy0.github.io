@@ -66,15 +66,6 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "axssb666",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
           "markdown": "**包信息**\n\n`axssb666`\n\niphoneos-arm64",
           "useSpacing": true
         },

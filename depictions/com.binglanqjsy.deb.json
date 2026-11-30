@@ -66,15 +66,6 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "com.binglanqjsy.deb",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
           "markdown": "**包信息**\n\n`com.binglanqjsy.deb`\n\niphoneos-arm64",
           "useSpacing": true
         },

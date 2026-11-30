@@ -66,15 +66,6 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "org.coolstar.sileo",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
           "markdown": "**包信息**\n\n`org.coolstar.sileo`\n\niphoneos-arm64e",
           "useSpacing": true
         },

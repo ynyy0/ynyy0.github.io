@@ -14,7 +14,7 @@ Description: A狗微信全局圆角破解组件 安装此组件即可解锁授�
 Author: JJ
 Name: 微信全局圆角
 Icon: https://ynyy0.github.io/icons/axssb666.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/axssb666.json?v=be555553r2
+SileoDepiction: https://ynyy0.github.io/depictions/axssb666.json?v=b14f7b69r2
 
 Package: cn.octoforce.squidextender
 Version: 3.7.4-2
@@ -32,7 +32,7 @@ Description: SquidExtender + PCrack 离线授权（本地生成合法授权，�
 Author: SquidForce, Backup
 Name: 乌贼键盘无根
 Icon: https://ynyy0.github.io/icons/cn.octoforce.squidextender.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/cn.octoforce.squidextender.json?v=248296ffr2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.octoforce.squidextender.json?v=cdb1a594r2
 
 Package: cn.octoforce.squidextender.roothide
 Version: 3.7.4+offline.1
@@ -51,7 +51,7 @@ Description: Local device-bound license recovery for SquidExtender 3.7.4. No act
 Author: SquidForce, Backup
 Name: 乌贼键盘隐根
 Icon: https://ynyy0.github.io/icons/cn.octoforce.squidextender.roothide.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/cn.octoforce.squidextender.roothide.json?v=ed92ea3dr2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.octoforce.squidextender.roothide.json?v=37860294r2
 
 Package: cn.octoforce.squidgesturepro
 Version: 2.7.6-2
@@ -70,7 +70,7 @@ Description: 内置 DCrack 离线授权（本地生成、绑定设备、无需�
 Author: SquidForce, Backup
 Name: 乌贼手势无根
 Icon: https://ynyy0.github.io/icons/cn.octoforce.squidgesturepro.png?v=3de88819
-SileoDepiction: https://ynyy0.github.io/depictions/cn.octoforce.squidgesturepro.json?v=8b2f4d17r2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.octoforce.squidgesturepro.json?v=ad8b4f9er2
 
 Package: cn.octoforce.squidgesturepro.roothide
 Version: 2.7.6-1
@@ -89,7 +89,7 @@ Description: Local device-bound license recovery for SquidGesturePro 2.7.6-1. No
 Author: 刀哥
 Name: 乌贼手势隐根
 Icon: https://ynyy0.github.io/icons/cn.octoforce.squidgesturepro.roothide.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/cn.octoforce.squidgesturepro.roothide.json?v=1b371bcbr2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.octoforce.squidgesturepro.roothide.json?v=f50e8773r2
 
 Package: cn.zqbb.fix120hz
 Version: 3.3.3-3
@@ -108,7 +108,7 @@ Description: Unlock dynamic refresh rate from 80Hz to 120Hz.
 Author: zqbb
 Name: Hello 120Hz
 Icon: https://ynyy0.github.io/icons/cn.zqbb.fix120hz.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.fix120hz.json?v=87b2f04cr2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.fix120hz.json?v=0dd4b46fr2
 
 Package: cn.zqbb.fix120hz.obf
 Version: 3.3.3-3
@@ -147,7 +147,7 @@ Description: 伪装越狱和巨魔应用，让商店应用更难检测越狱!
 Author: zqbb
 Name: Hello BundleID
 Icon: https://ynyy0.github.io/icons/cn.zqbb.hello.bundleid.png?v=42e601bb
-SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.bundleid.json?v=a9ad3664r2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.bundleid.json?v=b12c02a8r2
 
 Package: cn.zqbb.hello.keyboard.ai
 Version: 6.6.6-3
@@ -166,7 +166,7 @@ Description: Quickly activate AI mode.
 Author: zqbb
 Name: Hello 键盘侠
 Icon: https://ynyy0.github.io/icons/cn.zqbb.hello.keyboard.ai.png?v=6ec288ba
-SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.keyboard.ai.json?v=032bb886r2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.keyboard.ai.json?v=def281f0r2
 
 Package: cn.zqbb.hello.memorystatus
 Version: 3.9.0-6
@@ -184,7 +184,7 @@ Description: Set memorystatus to avoid being killed by the system
 Author: zqbb
 Name: Hello Memory Status
 Icon: https://ynyy0.github.io/icons/cn.zqbb.hello.memorystatus.png?v=f143008a
-SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.memorystatus.json?v=402f9241r2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.memorystatus.json?v=56016525r2
 
 Package: cn.zqbb.hello.qactions
 Version: 1.3.0-1
@@ -202,7 +202,7 @@ Description: 通过锁屏界面的手电筒和相机快速调用指定APP快捷�
 Author: zqbb
 Name: Hello QActions
 Icon: https://ynyy0.github.io/icons/cn.zqbb.hello.qactions.png?v=4afc2b42
-SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.qactions.json?v=1fdb4647r2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.qactions.json?v=292261fdr2
 
 Package: cn.zqbb.hello.quick.panel
 Version: 1.0.0-5
@@ -220,7 +220,7 @@ Description: 快捷面板~
 Author: zqbb
 Name: Hello QuickPanel
 Icon: https://ynyy0.github.io/icons/cn.zqbb.hello.quick.panel.png?v=458e9f59
-SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.quick.panel.json?v=1c93b8c5r2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.hello.quick.panel.json?v=467f94b9r2
 
 Package: cn.zqbb.holdcpu
 Version: 2.3.5-5.mg1
@@ -239,7 +239,7 @@ Description: (解除温控) (锁定低电量CPU频率)
 Author: zqbb
 Name: Hello CPU
 Icon: https://ynyy0.github.io/icons/cn.zqbb.holdcpu.png?v=c03024ac
-SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.holdcpu.json?v=5f9c17bbr2
+SileoDepiction: https://ynyy0.github.io/depictions/cn.zqbb.holdcpu.json?v=72135b71r2
 
 Package: com.Axs.floating-view
 Version: 1.6.0-6
@@ -262,7 +262,7 @@ Description: 温馨提示:
 Author: be-huge
 Name: FV分屏
 Icon: https://ynyy0.github.io/icons/com.Axs.floating-view.png?v=ca8a7cdb
-SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.floating-view.json?v=d42a81d5r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.floating-view.json?v=9bdcc01br2
 
 Package: com.Axs.qjsy
 Version: 4.1.6
@@ -280,7 +280,7 @@ Description: 让简单截图，拥有更多可能。
 Author: 冰蓝
 Name: 全局水印Pro
 Icon: https://ynyy0.github.io/icons/com.Axs.qjsy.png?v=fa359a98
-SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.qjsy.json?v=a3272908r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.qjsy.json?v=58c1e4e4r2
 
 Package: com.Axs.snapper3
 Version: 1.2.1
@@ -298,7 +298,7 @@ Description: 将截图钉在屏幕上，此为破解版，内置透光图标。
 Author: Jonathan Winger-lang
 Name: snapper3
 Icon: https://ynyy0.github.io/icons/com.Axs.snapper3.png?v=620e7b07
-SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.snapper3.json?v=8c4c4989r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.snapper3.json?v=54fa8f04r2
 
 Package: com.Axs.xmzs
 Version: 1.1-4C
@@ -317,7 +317,7 @@ Description: 微信功能扩展
 Author: xmmm
 Name: 熊猫助手
 Icon: https://ynyy0.github.io/icons/com.Axs.xmzs.png?v=31a5701c
-SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.xmzs.json?v=f04faf37r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.xmzs.json?v=ca8e2797r2
 
 Package: com.Axs.yuanjiao
 Version: 1.8.6
@@ -334,7 +334,7 @@ Description: A狗的微信全局圆角插件原版 1.8.6-END 下载源里全局�
 Author: A
 Name: 微信全局圆角
 Icon: https://ynyy0.github.io/icons/com.Axs.yuanjiao.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.yuanjiao.json?v=535d9dfar2
+SileoDepiction: https://ynyy0.github.io/depictions/com.Axs.yuanjiao.json?v=c6bad06ar2
 
 Package: com.be-huge.bullet.roothide
 Version: 1.0.10
@@ -351,7 +351,7 @@ Section: Tweaks
 Description: 已公益
 Author: 小菜
 Name: bullet(弹幕通知)-roothide
-SileoDepiction: https://ynyy0.github.io/depictions/com.be-huge.bullet.roothide.json?v=728a7af9r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.be-huge.bullet.roothide.json?v=f3876339r2
 Icon: https://ynyy0.github.io/CydiaIcon.png?v=5e7b01ab
 
 Package: com.binglan.dynamicfx
@@ -370,7 +370,7 @@ Description: 灵动岛背景？
 Author: 冰蓝
 Name: 冰蓝灵动岛背景
 Icon: https://ynyy0.github.io/icons/com.binglan.dynamicfx.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/com.binglan.dynamicfx.json?v=6a44a924r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.binglan.dynamicfx.json?v=f374074dr2
 
 Package: com.binglan.kongzhidiy
 Version: 2.3.6-end
@@ -388,7 +388,7 @@ Description: 控制中心中心美化？
 Author: binglan
 Name: 冰蓝控制中心2.3.6-end
 Icon: https://ynyy0.github.io/icons/com.binglan.kongzhidiy.png?v=e808b5b3
-SileoDepiction: https://ynyy0.github.io/depictions/com.binglan.kongzhidiy.json?v=f5fd85b1r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.binglan.kongzhidiy.json?v=00ae74f1r2
 
 Package: com.binglanqjsy.deb
 Version: 3.0.0
@@ -406,7 +406,7 @@ Description: 添加全局水印相关功能，支持截图水印，录屏水印�
 Author: 冰蓝
 Name: 冰蓝全局水印套壳
 Icon: https://ynyy0.github.io/icons/com.binglanqjsy.deb.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/com.binglanqjsy.deb.json?v=8b5a88d8r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.binglanqjsy.deb.json?v=6f4b3de7r2
 
 Package: com.bvm.wuzeililiang
 Version: 1.0.1-1
@@ -424,7 +424,7 @@ Description: 乌贼三件套通杀插件，内置 DCrack 离线授权（本地�
 Author: BVN
 Name: 乌贼本地离线授权
 Icon: https://ynyy0.github.io/icons/com.bvm.wuzeililiang.png?v=88b7b536
-SileoDepiction: https://ynyy0.github.io/depictions/com.bvm.wuzeililiang.json?v=bd06a1e3r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.bvm.wuzeililiang.json?v=1d263286r2
 
 Package: com.bvn.copyvault.rl
 Version: 1.9.0k
@@ -445,7 +445,7 @@ Description: 乌贼剪贴板
 Author: SquidForce, Backup
 Name: CopyVault
 Icon: https://ynyy0.github.io/icons/com.bvn.copyvault.rl.png?v=c9085c26
-SileoDepiction: https://ynyy0.github.io/depictions/com.bvn.copyvault.rl.json?v=fa039ad9r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.bvn.copyvault.rl.json?v=57186c3cr2
 
 Package: com.bvn.squidforcecrack.rl
 Version: 1.0.1-1
@@ -464,7 +464,7 @@ Description: 乌贼系列VIP解锁无弹窗（CopyVault（免授权）依赖包�
 Author: BVN
 Name: SquidForce VIP
 Icon: https://ynyy0.github.io/icons/com.bvn.squidforcecrack.rl.png?v=dbcc35ff
-SileoDepiction: https://ynyy0.github.io/depictions/com.bvn.squidforcecrack.rl.json?v=2b7b62bfr2
+SileoDepiction: https://ynyy0.github.io/depictions/com.bvn.squidforcecrack.rl.json?v=7c894635r2
 
 Package: com.charlieleung.liquidify
 Version: 1.3.8+repair.test3.thanks3
@@ -483,7 +483,7 @@ Description: 去除 tg 验证
 Author: 小菜
 Name: 88液态玻璃插件 1.3.8
 Icon: https://ynyy0.github.io/CydiaIcon.png?v=5e7b01ab
-SileoDepiction: https://ynyy0.github.io/depictions/com.charlieleung.liquidify.json?v=fdec5d74r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.charlieleung.liquidify.json?v=51ec991er2
 
 Package: com.eswick.harbor16
 Version: 2.0.0-alpha100+ci.8
@@ -500,7 +500,7 @@ Description: 已汉化
 Author: 小菜
 Name: MaxDock
 Icon: https://ynyy0.github.io/icons/com.eswick.harbor16.png?v=b88616e2
-SileoDepiction: https://ynyy0.github.io/depictions/com.eswick.harbor16.json?v=fbd5665ar2
+SileoDepiction: https://ynyy0.github.io/depictions/com.eswick.harbor16.json?v=d147738br2
 
 Package: com.eswick.harbor16.roothide
 Version: 2.0.0-alpha100+ci.8
@@ -517,7 +517,7 @@ Description: 已公益
 Author: 小菜
 Name: MaxDock
 Icon: https://ynyy0.github.io/icons/com.eswick.harbor16.roothide.png?v=40b9e679
-SileoDepiction: https://ynyy0.github.io/depictions/com.eswick.harbor16.roothide.json?v=b4d6ef69r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.eswick.harbor16.roothide.json?v=6d62b61dr2
 
 Package: com.go.mango
 Version: 1.0-Beta7-6
@@ -535,7 +535,7 @@ Description: V6 = V5全功能解锁+弹窗屏蔽 + 修复OS27样式不生效：�
 Author: go
 Name: 芒果分屏1.0-Beta7-6
 Icon: https://ynyy0.github.io/icons/com.go.mango.png?v=b88616e2
-SileoDepiction: https://ynyy0.github.io/depictions/com.go.mango.json?v=77b98522r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.go.mango.json?v=c606f0b6r2
 
 Package: com.gtoks
 Version: 1.7-1
@@ -555,7 +555,7 @@ Description: TikTok 增强插件
 Author: g_tweaks
 Name: GTok TikTok 增强
 Icon: https://ynyy0.github.io/icons/com.gtoks.png?v=ce01394a
-SileoDepiction: https://ynyy0.github.io/depictions/com.gtoks.json?v=d2266ed3r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.gtoks.json?v=7ddb71ddr2
 
 Package: com.hang.douyinclockdock
 Version: 1.2
@@ -573,7 +573,7 @@ Description: dyyy魔改版
 Author: 航
 Name: 抖音Pro
 Icon: https://ynyy0.github.io/icons/com.hang.douyinclockdock.png?v=1e9f7a01
-SileoDepiction: https://ynyy0.github.io/depictions/com.hang.douyinclockdock.json?v=b735b442r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.hang.douyinclockdock.json?v=6c4600d7r2
 
 Package: com.mallin.tunnelsharevpn
 Version: 1.2.6
@@ -590,7 +590,7 @@ Description: 该插件能够实现该手机的科学上网功能直接通过热�
 Author: Mallin
 Name: VPN 共享
 Icon: https://ynyy0.github.io/icons/com.mallin.tunnelsharevpn.png?v=e462c325
-SileoDepiction: https://ynyy0.github.io/depictions/com.mallin.tunnelsharevpn.json?v=cc7f3f8br2
+SileoDepiction: https://ynyy0.github.io/depictions/com.mallin.tunnelsharevpn.json?v=8657078dr2
 
 Package: com.mg.adskip
 Version: 1.3.1
@@ -607,7 +607,7 @@ Description: 在「设置 > 广告跳过」中为已安装的 App 单独开启�
 Author: M哥
 Name: 广告跳过
 Icon: https://ynyy0.github.io/icons/com.mg.adskip.png?v=3d3d7390
-SileoDepiction: https://ynyy0.github.io/depictions/com.mg.adskip.json?v=0270b617r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.mg.adskip.json?v=8eedce81r2
 
 Package: com.muzi.mutool
 Version: 2.2.59
@@ -626,7 +626,7 @@ Description: 已公益
 Author: 小菜
 Icon: https://muzikeji.github.io/sileo/icons/mutool.png
 Name: MUtool
-SileoDepiction: https://ynyy0.github.io/depictions/com.muzi.mutool.json?v=dee784b7r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.muzi.mutool.json?v=ef6baa45r2
 
 Package: com.notiflyx.tweak
 Version: 1.2.20
@@ -644,7 +644,7 @@ Description: 横屏弹幕通知，可用分屏打开，包含滑动动作以及�
 Author: 半生年华&karma
 Name: NotiflyX
 Icon: https://ynyy0.github.io/icons/com.notiflyx.tweak.png?v=1ebd08cc
-SileoDepiction: https://ynyy0.github.io/depictions/com.notiflyx.tweak.json?v=3c0d0ac5r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.notiflyx.tweak.json?v=7c9e9bb2r2
 
 Package: com.rain.120hzstable
 Version: 1.3.0
@@ -663,7 +663,7 @@ Description: 专注核心 80Hz/120Hz 调度的精简方案；适合不需要 Pro
 Author: Rain
 Name: RainFlow 120Hz
 Icon: https://ynyy0.github.io/icons/com.rain.120hzstable.png?v=b3c77d0d
-SileoDepiction: https://ynyy0.github.io/depictions/com.rain.120hzstable.json?v=67d2d669r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.rain.120hzstable.json?v=b3547fa5r2
 
 Package: com.rain.dock
 Version: 3.6.2-1
@@ -681,7 +681,7 @@ Description: Rain的Dock栏更美观/毛玻璃/发光边框/壁纸联动/电池�
 Author: Rain
 Name: Rain 的 Dock
 Icon: https://ynyy0.github.io/icons/com.rain.dock.png?v=f2665264
-SileoDepiction: https://ynyy0.github.io/depictions/com.rain.dock.json?v=1f987686r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.rain.dock.json?v=48f8e4dbr2
 
 Package: com.rain.processmonitor
 Version: 1.1.1-14+unlocked
@@ -699,7 +699,7 @@ Description: 进程监控与管理工具。功能包括：使用统计、性能�
 Author: Rain
 Name: Rain 的应用
 Icon: https://ynyy0.github.io/icons/com.rain.processmonitor.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/com.rain.processmonitor.json?v=f9366c28r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.rain.processmonitor.json?v=6259da34r2
 
 Package: com.rain.rainmhz
 Version: 6.14.1-1
@@ -720,7 +720,7 @@ Tag: role::hacker, purpose::extension
 Author: Rain
 Name: Rain 的 Mhz
 Icon: https://ynyy0.github.io/icons/com.rain.rainmhz.png?v=f2665264
-SileoDepiction: https://ynyy0.github.io/depictions/com.rain.rainmhz.json?v=02e434d0r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.rain.rainmhz.json?v=0f4bd9c1r2
 
 Package: com.siwenjiajia.tweak.comm
 Version: 28.35
@@ -738,7 +738,7 @@ Description: 抖音优化 交流版 28.35（免授权·完整版）。玻璃拟�
 Author: siwenjiajia
 Name: 抖音优化
 Icon: https://ynyy0.github.io/icons/com.siwenjiajia.tweak.comm.png?v=97056edd
-SileoDepiction: https://ynyy0.github.io/depictions/com.siwenjiajia.tweak.comm.json?v=6ce2476cr2
+SileoDepiction: https://ynyy0.github.io/depictions/com.siwenjiajia.tweak.comm.json?v=2deb1d0er2
 
 Package: com.trollopenjb.patched.roothide
 Version: 2.0.2
@@ -756,7 +756,7 @@ Description: TrollOpenJB 破解版（授权校验已绕过，恒为已授权）�
 Author: 小菜
 Name: TrollOpenJB最新破解版
 Icon: https://ynyy0.github.io/icons/com.trollopenjb.patched.roothide.png?v=cd91f4e1
-SileoDepiction: https://ynyy0.github.io/depictions/com.trollopenjb.patched.roothide.json?v=db019dbfr2
+SileoDepiction: https://ynyy0.github.io/depictions/com.trollopenjb.patched.roothide.json?v=17c7b51fr2
 
 Package: com.unknown.wuzeililiang
 Version: 1.0
@@ -774,7 +774,7 @@ Description: 鱿鱼三件套通杀插件
  下载鱿鱼三件套再安装这个插件即可本地激活授权。
 Name: 鱿鱼三件套通杀
 Icon: https://ynyy0.github.io/icons/com.unknown.wuzeililiang.png?v=b88616e2
-SileoDepiction: https://ynyy0.github.io/depictions/com.unknown.wuzeililiang.json?v=e77facc0r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.unknown.wuzeililiang.json?v=8222045er2
 
 Package: com.wcliquidglass.free
 Version: 2.0.3
@@ -791,7 +791,7 @@ Description: 58微信液态玻璃（免授权）。微信界面液态玻璃风�
 Author: TLzypjy
 Name: 58微信液态玻璃
 Icon: https://ynyy0.github.io/CydiaIcon.png?v=5e7b01ab
-SileoDepiction: https://ynyy0.github.io/depictions/com.wcliquidglass.free.json?v=c51d18d4r2
+SileoDepiction: https://ynyy0.github.io/depictions/com.wcliquidglass.free.json?v=5242cc66r2
 
 Package: fanqiefn
 Version: 3.5.3
@@ -810,7 +810,7 @@ Description: 净化阅读、听书及页面推广内容；支持章末入口管�
 Author: junhong
 Name: 番茄净化
 Icon: https://ynyy0.github.io/icons/fanqiefn.png?v=4f85a743
-SileoDepiction: https://ynyy0.github.io/depictions/fanqiefn.json?v=74b748ear2
+SileoDepiction: https://ynyy0.github.io/depictions/fanqiefn.json?v=af06acfcr2
 
 Package: fanqiefn.roothide
 Version: 3.5.3
@@ -832,7 +832,7 @@ Description: 净化阅读、听书及页面推广内容；支持章末入口管�
 Author: junhong
 Name: 番茄净化 (Roothide)
 Icon: https://ynyy0.github.io/icons/fanqiefn.roothide.png?v=4f85a743
-SileoDepiction: https://ynyy0.github.io/depictions/fanqiefn.roothide.json?v=db4fc56cr2
+SileoDepiction: https://ynyy0.github.io/depictions/fanqiefn.roothide.json?v=19350d84r2
 
 Package: iya.banana.ios27animation
 Version: 2.2
@@ -850,7 +850,7 @@ Description: 于你有源 / 已公益
 Author: 小菜
 Name: iOS27 Animation
 Icon: https://ynyy0.github.io/CydiaIcon.png?v=5e7b01ab
-SileoDepiction: https://ynyy0.github.io/depictions/iya.banana.ios27animation.json?v=2755e745r2
+SileoDepiction: https://ynyy0.github.io/depictions/iya.banana.ios27animation.json?v=12a776bar2
 
 Package: org.coolstar.sileo
 Version: 2.5.1-16
@@ -867,7 +867,7 @@ Description: A modern APT package manager frontend
 Author: wwg151 <wwg151@users.noreply.github.com>
 Icon: https://getsileo.app/img/icon.png
 Name: Sileo
-SileoDepiction: https://ynyy0.github.io/depictions/org.coolstar.sileo.json?v=7a61f51er2
+SileoDepiction: https://ynyy0.github.io/depictions/org.coolstar.sileo.json?v=2ec240fer2
 
 Package: xiaocai.luping
 Version: 1.0.1
@@ -885,7 +885,7 @@ Author: 小菜
 Icon: https://axs66.github.io/pro/icon/huaban.png
 Name: Pulse
 Section: 实用插件
-SileoDepiction: https://ynyy0.github.io/depictions/xiaocai.luping.json?v=597bc411r2
+SileoDepiction: https://ynyy0.github.io/depictions/xiaocai.luping.json?v=85795395r2
 
 Package: xiaocai.luping.roothide
 Version: 1.0.3
@@ -903,5 +903,5 @@ Author: 小菜
 Name: Pulse
 Icon: https://ynyy0.github.io/CydiaIcon.png?v=5e7b01ab
 Section: 实用插件
-SileoDepiction: https://ynyy0.github.io/depictions/xiaocai.luping.roothide.json?v=dd793e1dr2
+SileoDepiction: https://ynyy0.github.io/depictions/xiaocai.luping.roothide.json?v=96ebbde9r2
 

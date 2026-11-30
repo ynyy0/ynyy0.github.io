@@ -66,15 +66,6 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "cn.zqbb.fix120hz",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
           "markdown": "**包信息**\n\n`cn.zqbb.fix120hz`\n\niphoneos-arm64e",
           "useSpacing": true
         },

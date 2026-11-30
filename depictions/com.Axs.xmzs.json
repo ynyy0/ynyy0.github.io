@@ -66,15 +66,6 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "com.Axs.xmzs",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
           "markdown": "**包信息**\n\n`com.Axs.xmzs`\n\niphoneos-arm64",
           "useSpacing": true
         },

@@ -67,15 +67,6 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "fanqiefn",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
           "markdown": "**包信息**\n\n`fanqiefn`\n\niphoneos-arm64",
           "useSpacing": true
         },

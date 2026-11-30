@@ -66,15 +66,6 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "com.siwenjiajia.tweak.comm",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
           "markdown": "**包信息**\n\n`com.siwenjiajia.tweak.comm`\n\niphoneos-arm64",
           "useSpacing": true
         },
