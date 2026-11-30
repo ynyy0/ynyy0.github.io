@@ -34,6 +34,21 @@
           "spacing": 12
         },
         {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 8,
+          "itemSize": "{160, 315}",
+          "screenshots": [
+            {
+              "url": "https://ynyy.xbcxbc.cn/depictions/img/cn-zqbb-fix120hz-obf-1796034170-406.jpg",
+              "accessibilityText": "Screenshot"
+            }
+          ]
+        },
+        {
+          "class": "DepictionSpacerView",
+          "spacing": 12
+        },
+        {
           "class": "DepictionMarkdownView",
           "markdown": "**包信息**\n\n`cn.zqbb.fix120hz.obf`\n\niphoneos-arm64e",
           "useSpacing": true
