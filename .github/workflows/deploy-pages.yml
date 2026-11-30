@@ -32,9 +32,9 @@ jobs:
       - name: Generate APT indexes
         run: |
           python3 .github/scripts/build_index.py
-          bzip2 -9 -k -f Packages
-          xz -9 -e -k -f Packages
-          zstd --ultra -22 -k -f Packages -o Packages.zst
+          # 不生成 Packages.bz2/.xz/.zst：zstd --ultra 的大 window 部分 Sileo 解不全，
+          # 会只解析出个别包（表现为源里只显示 1 个插件）。只留明文 Packages，
+          # 与 CF 源行为一致（CF 的 Release 也只声明 Packages）。
 
       - name: Refresh Release checksums
         run: python3 .github/scripts/build_index.py --release-only
