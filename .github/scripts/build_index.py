@@ -210,7 +210,7 @@ def desc_views(md):
                 btn["openExternal"] = True
             views.append(btn)
             continue
-        elif imgs:
+        elif kind == 'img':
             if not placed:
                 views.append(carousel)
                 placed = True
@@ -614,11 +614,21 @@ def main():
                     new_tabs = []
                     for j, t in enumerate(tabs_override):
                         title = str(t.get('title') or ('插件简介' if j == 0 else '第%d页' % (j + 1)))
-                        content = str(t.get('content') or '').replace('__RC_SITE__', SITE_BASE)
+                        content = str(t.get('content') or '').replace('__RC_SITE__', SITE_BASE).strip()
+                        # 与 CF rebuild.js 一致：正文为空时不拿包名兜底（否则
+                        # 「更新日志」这类空页签会显示一行包名）；只有第一个页签
+                        # 完全没内容时才退回 description。
+                        vs = []
+                        if content:
+                            vs = desc_views(content)
+                        elif j == 0:
+                            fb = str(ov.get('description') or '').strip()
+                            if fb:
+                                vs = desc_views(fb)
                         new_tabs.append({
                             "class": "DepictionStackView",
                             "tabname": title,
-                            "views": desc_views(content or package) + pkg_info_views(package, lines) + [
+                            "views": vs + pkg_info_views(package, lines) + [
                                 {"class": "DepictionSpacerView", "spacing": 12},
                                 {"class": "DepictionSeparatorView"}]
                         })
