@@ -49,15 +49,6 @@
           "spacing": 12
         },
         {
-          "class": "DepictionMarkdownView",
-          "markdown": "**包信息**\n\n`cn.zqbb.fix120hz.obf`\n\niphoneos-arm64e",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
           "class": "DepictionSeparatorView"
         }
       ]
@@ -73,15 +64,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "暂无更新日志",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "**包信息**\n\n`cn.zqbb.fix120hz.obf`\n\niphoneos-arm64e",
           "useSpacing": true
         },
         {

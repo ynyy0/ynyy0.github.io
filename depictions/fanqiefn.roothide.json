@@ -44,15 +44,6 @@
           "spacing": 12
         },
         {
-          "class": "DepictionMarkdownView",
-          "markdown": "**包信息**\n\n`fanqiefn.roothide`\n\niphoneos-arm64e",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
           "class": "DepictionSeparatorView"
         }
       ]
@@ -61,15 +52,6 @@
       "class": "DepictionStackView",
       "tabname": "更新日志",
       "views": [
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "**包信息**\n\n`fanqiefn.roothide`\n\niphoneos-arm64e",
-          "useSpacing": true
-        },
         {
           "class": "DepictionSpacerView",
           "spacing": 12
