@@ -1,3 +1,4 @@
+# script version v2.55 (cloud push test)
 # -*- coding: utf-8 -*-
 """Build the APT Packages index from debs/.
 Shared by .github/workflows/release.yml (commits the result back to the repo)
@@ -156,18 +157,13 @@ def desc_views(md):
             parts.append(('text', seg))
     imgs = [v for k, v in parts if k == 'img']
 
-    # 统一卡片尺寸：与拉取的 Hello Folder 详情页一致（itemSize {370,456}，圆角 14）
-    CARD_W, CARD_H, CARD_R = 370, 456, 14
-
-    def one_image(url):
-        return {"class": "DepictionImageView",
-                "URL": url, "url": url,
-                "width": CARD_W, "height": CARD_H, "cornerRadius": CARD_R}
-
+    # 与抖音Pro（com.hang.douyinclockdock）一致：不管 1 张还是多张，
+    # 一律用 DepictionScreenshotsView + 固定竖屏尺寸 {160,315} + 圆角 8。
+    IMG_W, IMG_H, IMG_R = 160, 315, 8
     carousel = {"class": "DepictionScreenshotsView",
-                "itemCornerRadius": CARD_R,
-                "itemSize": "{%d, %d}" % (CARD_W, CARD_H),
-                "screenshots": [{"url": u, "accessibilityText": "配图"}
+                "itemCornerRadius": IMG_R,
+                "itemSize": "{%d, %d}" % (IMG_W, IMG_H),
+                "screenshots": [{"url": u, "accessibilityText": "Screenshot"}
                                 for u in imgs]}
 
     views = []
@@ -181,85 +177,43 @@ def desc_views(md):
                 sp = json.loads(val)
             except Exception:
                 continue
-            img_rel = str(sp.get('img') or '')
-            # 兜底：按钮图必须真的在仓库里。以前只要上传失败/漏传，这里就会写进一个
-            # 404 的 URL —— Sileo 里那张图加载不出来，整行按钮直接「消失」，
-            # 只剩上面一段文字（用户看到的「为什么不显示」）。
-            # 宁可退回原生纯色按钮（样式差一点），也绝不允许按钮看不见。
-            if img_rel and not (ROOT / img_rel).is_file():
-                img_rel = ''
+            # 一律用 Sileo 原生按钮（DepictionButtonView + 内嵌 DepictionLabelView）。
+            # PNG 方案文字发虚、每颗几百 KB、图一 404 整行消失；原生是矢量的，
+            # 体积为 0、跟随系统主题，且与 App 面板用同一套字段。
             link = str(sp.get('url') or '').strip()
-            h = int(sp.get('h', 96) or 96)
-            if not img_rel:
-                # 没有按钮图（多见于从源详情页还原的按钮）：直接用原生纯色按钮
-                txt = str(sp.get('text') or '按钮')
-                tcolor = str(sp.get('textColor') or '')
-                btn = {
-                    "class": "DepictionButtonView",
-                    "tintColor": str(sp.get('color') or '#6366F1'),
-                    "yPadding": 6,
-                    "rcButton": val,
-                }
-                if link:
-                    btn["action"] = link
-                    btn["openExternal"] = True
-                # 源详情页还原的原生按钮带 textColor：原样保留内嵌 LabelView，
-                # 一个字段都不改（这类按钮不属于 App 自建按钮）。
-                # 自建按钮 img 缺失时只用 text：不内嵌 view，绝不出现整行按钮被丢弃。
-                if tcolor:
-                    btn["view"] = {
-                        "class": "DepictionLabelView", "text": txt,
-                        "fontSize": 14, "fontWeight": "medium",
-                        "textColor": tcolor, "alignment": 1,
-                        "useMargins": False, "usePadding": False,
-                    }
-                else:
-                    btn["text"] = txt
-                views.append(btn)
-                continue
-            img_url = SITE_BASE + '/' + img_rel
-            # 按钮 PNG 是 402pt 画布、按钮内容宽 sp.w 居中。Sileo 的
-            # DepictionImageView 在「声明宽 > 可用宽」时把高度等比缩掉；
-            # 声明 390 宽时 landscape 均分约 131pt，32pt 高会被压成约 10pt 细条。
-            # 改为声明真实 w×h：scaleAspectFill 居中裁掉两侧透明区，只保留
-            # 中间按钮内容，圆角完整，与 App 面板一比一。
-            bw = min(402.0, max(60.0, float(sp.get('w') or 402)))
-            bh = float(h)
-            # 并排行里的按钮：图片是按【格子宽】出的画布，格内自由偏移已画进图里，
-            # 所以声明宽度必须等于画布宽 cw，Sileo 的均分格子才会 1:1 还原位置。
-            cw = float(sp.get('cw') or 0)
-            if cw > 0:
-                bw = cw
+            txt = str(sp.get('text') or '按钮')
+            bg = str(sp.get('color') or '#6366F1')
+            tcolor = str(sp.get('textColor') or '')
+            if not tcolor:
+                try:
+                    col = bg.lstrip('#')
+                    r, g, b8 = (int(col[i:i+2], 16) for i in (0, 2, 4))
+                    tcolor = '#000000' if (0.299*r + 0.587*g + 0.114*b8) > 158 else '#FFFFFF'
+                except Exception:
+                    tcolor = '#FFFFFF'
+            try:
+                fs = int(float(sp.get('fs') or 15))
+            except Exception:
+                fs = 15
+            btn = {
+                "class": "DepictionButtonView",
+                "tintColor": bg,
+                "yPadding": 8,
+                "rcButton": val,
+                "view": {"class": "DepictionLabelView", "text": txt,
+                         "fontSize": max(12, min(20, fs)), "fontWeight": "medium",
+                         "textColor": tcolor, "alignment": 1,
+                         "useMargins": False, "usePadding": False},
+            }
             if link:
-                # 带链接：用原生按钮包住按钮图（图片本身不透明，整宽 402）
-                views.append({
-                    "class": "DepictionButtonView",
-                    "action": link,
-                    "openExternal": True,
-                    "tintColor": "#FFFFFF",
-                    "yPadding": 6,
-                    "rcButton": val,
-                    "view": {"class": "DepictionImageView", "URL": img_url,
-                             "width": bw, "height": bh, "cornerRadius": 0},
-                })
-            else:
-                # Sileo 的 DepictionImageView 默认 alignment=0 / xPadding=0（左对齐），
-                # 独立按钮图会从视图左边缘起画，比带内边距的 MarkdownView 正文左移约 20pt；
-                # 它又是 scaleAspectFill + clipsToBounds，按钮 PNG 自带圆角，
-                # 渲染框宽高比一变就会把左右圆角裁掉（「边缘缺少」）。
-                # 收窄到 390 并居中（430pt 屏左右各 20pt），高度按同一比例缩放，保证不裁角。
-                # bw/bh 用按钮真实 w×h（见上方）；不再按 390 画布等比缩高。
-                views.append({"class": "DepictionImageView",
-                              "URL": img_url, "url": img_url,
-                              "width": bw, "height": bh,
-                              "cornerRadius": 0, "alignment": 1,
-                              "rcButton": val})
-        elif len(imgs) >= 2:
+                btn["action"] = link
+                btn["openExternal"] = True
+            views.append(btn)
+            continue
+        elif imgs:
             if not placed:
                 views.append(carousel)
                 placed = True
-        else:
-            views.append(one_image(val))
     if not views:
         views.append({"class": "DepictionMarkdownView",
                       "markdown": sileo_text(md or ''), "useSpacing": True})
@@ -295,6 +249,8 @@ def desc_views(md):
             return False
 
     def row_view_of(group):
+        # 原生按钮：不再画整行 PNG，返回 None 让调用方用 StackView + 原生按钮
+        return None
         specs = [btn_spec(v) for v in group]
         if any(sp is None for sp in specs):
             return None
@@ -488,6 +444,29 @@ def desc_views(md):
         spaced.append(v)
     return spaced
 
+def pkg_info_views(package, lines):
+    """详情页底部的「包信息」区块：包名 + 架构 + 版本 + 大小。
+
+    Sileo 自己会在最底部打一行很淡的灰字（文件名/架构），又小又糊，
+    这里改成正式的一块信息区：包名用等宽代码样式做视觉锚点，下面一行元信息。
+    纯 Markdown 实现，App 端解析同一份内容自然一致，不用两端各写一套排版。
+    """
+    def field(key):
+        p = key + ': '
+        return next((l[len(p):].strip() for l in lines if l.startswith(p)), '')
+
+    arch = field('Architecture')
+    # 版本、大小详情页顶部已有（「插件包大小 · xxx」+「版本 xxx」），这里只补包名 + 架构
+    meta = [arch] if arch else []
+    md = '**包信息**\n\n`%s`' % package
+    if meta:
+        md += '\n\n' + ' 　·　 '.join(meta)
+    return [
+        {"class": "DepictionSpacerView", "spacing": 12},
+        {"class": "DepictionMarkdownView", "markdown": md, "useSpacing": True},
+    ]
+
+
 def main():
     meta = load_meta()
     overrides = meta.get('plugins', {}) or {}
@@ -621,7 +600,7 @@ def main():
                             tab['tabname'] = '插件简介'
                             changed = True
                         if override_desc:
-                            new_views = desc_views(desc_line) + \
+                            new_views = desc_views(desc_line) + pkg_info_views(package, lines) + \
                                 [{"class": "DepictionSpacerView", "spacing": 12},
                                  {"class": "DepictionSeparatorView"}]
                             if tab.get('views') != new_views:
@@ -639,23 +618,16 @@ def main():
                         new_tabs.append({
                             "class": "DepictionStackView",
                             "tabname": title,
-                            "views": desc_views(content or name) + [
+                            "views": desc_views(content or name) + pkg_info_views(package, lines) + [
                                 {"class": "DepictionSpacerView", "spacing": 12},
                                 {"class": "DepictionSeparatorView"}]
                         })
                     if cur.get('tabs') != new_tabs:
                         cur['tabs'] = new_tabs
                         changed = True
-                    # 页签高亮色：有自定义色用自定义色，没有就统一用 Sileo 的标准蓝。
-                    # 以前没色时保留源详情页继承来的颜色，App 端只能猜，两端颜色对不上。
-                    tint = ''
-                    for t in tabs_override:
-                        c = str(t.get('color') or '')
-                        if c:
-                            tint = c
-                            break
-                    if not tint:
-                        tint = '#27BEF5'
+                    # 页签高亮色统一用我们的标准蓝（Sileo 由根 tintColor 全局控制，
+                    # 逐页签不同色做不到）；上传/拉取都自动套用，不继承插件自带颜色。
+                    tint = '#27BEF5'
                     if cur.get('tintColor') != tint:
                         cur['tintColor'] = tint
                         changed = True
@@ -673,7 +645,7 @@ def main():
                 "tabs": [{
                     "class": "DepictionStackView",
                     "tabname": "详情",
-                    "views": desc_views(desc_line or name) + [
+                    "views": desc_views(desc_line or name) + pkg_info_views(package, lines) + [
                         {"class": "DepictionSpacerView", "spacing": 12},
                         {"class": "DepictionSeparatorView"}
                     ]
