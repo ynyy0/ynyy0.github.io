@@ -34,21 +34,6 @@
           "spacing": 12
         },
         {
-          "class": "DepictionScreenshotsView",
-          "itemCornerRadius": 8,
-          "itemSize": "{160, 315}",
-          "screenshots": [
-            {
-              "url": "https://ynyy0.github.io/depictions/img/cn-zqbb-fix120hz-obf-1796034170-406.jpg",
-              "accessibilityText": "Screenshot"
-            }
-          ]
-        },
-        {
-          "class": "DepictionSpacerView",
-          "spacing": 12
-        },
-        {
           "class": "DepictionSeparatorView"
         }
       ]
