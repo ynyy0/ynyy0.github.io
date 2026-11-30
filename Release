@@ -1,11 +1,11 @@
-Origin:                于你有源
-Label:                于你有源
+Origin:                于你有源 · Git
+Label:                于你有源 · Git
 Suite: stable
 Version: 1.0
 Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
 Components: main
-Description: 于你有源
+Description: 于你有源 · Git 镜像
 
 MD5Sum:
  2f1361c9a40dc85f1914bb53acdb2458 38576 Packages
