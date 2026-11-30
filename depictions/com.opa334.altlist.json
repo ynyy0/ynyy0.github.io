@@ -3,7 +3,7 @@
 
 {
   "minVersion": "0.1",
-  "headerImage": "https://ynyy.xbcxbc.cn/depiction-bg.jpg?v=1",
+  "headerImage": "https://ynyy0.github.io/depiction-bg.jpg?v=1",
   "tabs": [
     {
       "tabname": "插件介绍",
@@ -59,7 +59,7 @@
 			"itemCornerRadius": true,
 			"itemSize": "{127, 275}",
 			"screenshots": [
-			  {"accessibilityText": "Screenshot","url": "https://ynyy.xbcxbc.cn/screenshots/com.opa334.altlist_2.png"}
+			  {"accessibilityText": "Screenshot","url": "https://ynyy0.github.io/screenshots/com.opa334.altlist_2.png"}
 			],
 			"class": "DepictionScreenshotsView"
 		}, {
