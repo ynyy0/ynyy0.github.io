@@ -1,7 +1,7 @@
 {
   "class": "DepictionTabView",
   "headerImage": "https://ynyy0.github.io/depiction-bg.jpg?v=1",
-  "tintColor": "#FB0A0A",
+  "tintColor": "#FB0909",
   "minVersion": "0.3",
   "tabs": [
     {
