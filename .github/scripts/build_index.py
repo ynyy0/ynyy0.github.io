@@ -1,4 +1,4 @@
-# script version v2.56 (cloud push test)
+# script version v2.57
 # -*- coding: utf-8 -*-
 """Build the APT Packages index from debs/.
 Shared by .github/workflows/release.yml (commits the result back to the repo)
@@ -26,8 +26,8 @@ def strip_btn_tokens(s):
     if cut >= 0:
         t = t[:cut].strip()
     return t
-ICON_BASE = 'https://ynyy0.github.io/icons/'
-DEFAULT_ICON = 'https://ynyy0.github.io/CydiaIcon.png'
+ICON_BASE = 'https://ynyy.xbcxbc.cn/icons/'
+DEFAULT_ICON = 'https://ynyy.xbcxbc.cn/CydiaIcon.png'
 META_FILE = ROOT / 'repo-meta.json'
 SITE_BASE = ICON_BASE[:-len('/icons/')] if ICON_BASE.endswith('/icons/') else ICON_BASE
 
@@ -445,6 +445,74 @@ def desc_views(md):
     return spaced
 
 
+def control_field(text, key):
+    """从 control 文本里取单字段（大小写不敏感）。"""
+    m = re.search(r'^' + re.escape(key) + r':[ \t]*(.*)$', str(text or ''), re.I | re.M)
+    return m.group(1).strip() if m else ''
+
+
+def saved_control_for(overrides, rel_path, file_name):
+    """App 上传 deb 时把整份 control 写进 repo-meta.plugins[路径键].deb_control。
+    dpkg-scanpackages 解不开 control.tar.xz/zst 时直接用它补一个 stanza。"""
+    plugins = overrides or {}
+    candidates = [rel_path, file_name, rel_path.split('/')[-1]]
+    for k in candidates:
+        v = plugins.get(k)
+        if isinstance(v, dict) and (v.get('deb_control') or v.get('control')):
+            return v.get('deb_control') or v.get('control')
+    low = {k.lower(): (k, v) for k, v in plugins.items()}
+    for k in candidates:
+        hit = low.get(k.lower())
+        if hit and isinstance(hit[1], dict):
+            raw = hit[1].get('deb_control') or hit[1].get('control')
+            if raw:
+                return raw
+    for k, v in plugins.items():
+        if not isinstance(v, dict):
+            continue
+        raw = v.get('deb_control') or v.get('control')
+        if not raw:
+            continue
+        pkg = control_field(raw, 'Package')
+        if pkg and (k.lower() == pkg.lower() or k.lower().endswith('/' + file_name.lower())):
+            return raw
+    return ''
+
+
+def synthetic_stanza(raw_control, rel_path, deb_path):
+    """从 App 保存的 control 造一个 dpkg-scanpackages 风格的 stanza。"""
+    lines = [l.rstrip() for l in str(raw_control).replace('\r', '').split('\n') if l.strip()]
+    file_name = deb_path.name
+    parts = file_name[:-4].split('_') if file_name.lower().endswith('.deb') else [file_name]
+
+    def put(key, val):
+        if val in (None, ''):
+            return
+        val = str(val).strip()
+        pat = re.compile(r'^' + re.escape(key) + r':[ \t]*.*$', re.I | re.M)
+        repl = key + ': ' + val
+        if pat.search('\n'.join(lines)):
+            lines[:] = [pat.sub(repl, l, count=1) if pat.match(l) else l for l in lines]
+        else:
+            idx = next((i for i, l in enumerate(lines) if l.lower().startswith('package:')), -1)
+            lines.insert(idx + 1, repl)
+
+    put('Package', control_field(raw_control, 'Package') or parts[0])
+    put('Version', control_field(raw_control, 'Version') or (parts[1] if len(parts) > 1 else '1.0'))
+    arch = control_field(raw_control, 'Architecture')
+    if not arch:
+        arch = 'iphoneos-arm64e' if 'arm64e' in file_name.lower() else 'iphoneos-arm64'
+    put('Architecture', arch)
+    put('Name', control_field(raw_control, 'Name') or parts[0])
+    put('Description', control_field(raw_control, 'Description') or parts[0])
+    if not any(l.lower().startswith('section:') for l in lines):
+        put('Section', '未分类')
+    lines += ['Filename: ' + rel_path,
+              'Size: ' + str(deb_path.stat().st_size),
+              'SHA256: ' + hashlib.sha256(deb_path.read_bytes()).hexdigest()]
+    return '\n'.join(lines)
+
+
 def main():
     meta = load_meta()
     overrides = meta.get('plugins', {}) or {}
@@ -463,6 +531,24 @@ def main():
         print('dpkg-scanpackages reported issues (bad debs are skipped):')
         print(result.stderr.strip()[:2000])
     stanzas = [s for s in result.stdout.rstrip('\n').split('\n\n') if s.strip()]
+    # dpkg-scanpackages 遇到 control.tar.xz/zst 会跳过整包：用 App 上传时存进
+    # repo-meta.deb_control 的原文补回 stanza，文件名再怪也能按真实 Package 进索引。
+    scanned = set()
+    for stanza in stanzas:
+        fm = re.search(r'^Filename:\s*(.+)$', stanza, re.M)
+        if fm:
+            scanned.add(fm.group(1).strip().lstrip('./'))
+    deb_dir = ROOT / 'debs'
+    if deb_dir.is_dir():
+        for deb in sorted(deb_dir.glob('*.deb')):
+            rel = 'debs/' + deb.name
+            if rel in scanned:
+                continue
+            saved = saved_control_for(overrides, rel, deb.name)
+            if not saved:
+                continue
+            stanzas.append(synthetic_stanza(saved, rel, deb))
+            print('recovered from repo-meta.deb_control:', rel)
     updated = []
     for stanza in stanzas:
         lines = stanza.splitlines()
