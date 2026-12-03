@@ -1,4 +1,4 @@
-# script version v2.57
+# script version v2.58
 # -*- coding: utf-8 -*-
 """Build the APT Packages index from debs/.
 Shared by .github/workflows/release.yml (commits the result back to the repo)
@@ -505,8 +505,8 @@ def synthetic_stanza(raw_control, rel_path, deb_path):
     put('Architecture', arch)
     put('Name', control_field(raw_control, 'Name') or parts[0])
     put('Description', control_field(raw_control, 'Description') or parts[0])
-    if not any(l.lower().startswith('section:') for l in lines):
-        put('Section', '未分类')
+    # 与 CF Worker 口径一致：control 里没 Section 就**不写**，绝不补 '未分类'。
+    # Sileo 会把 '未分类' 当成一个真实分类，凭空多出一个「无分类」分组。
     lines += ['Filename: ' + rel_path,
               'Size: ' + str(deb_path.stat().st_size),
               'SHA256: ' + hashlib.sha256(deb_path.read_bytes()).hexdigest()]
@@ -592,9 +592,9 @@ def main():
             ]
             if not any(line.startswith('Section: ') for line in lines):
                 lines.append('Section: 公益插件')
-        # deb control 里没写 Section 时补一个中性分类，避免 sileo 里出现空白分组
-        if not any(line.startswith('Section: ') for line in lines):
-            lines.append('Section: 未分类')
+        # deb control 里没写 Section 时保持缺失（与 CF Worker 一致）。
+        # 以前这里补 '未分类'，Sileo 会把它当真实分类显示成「无分类」分组；
+        # 不写 Section 时 Sileo 归入默认分组，不产生多余标题。
         # 索引必须带 Architecture：管理台的架构兼容过滤（与 Sileo 同规则）依赖这个字段。
         # 与 CF reindex 对齐：不只看有没有，还要校验并修正错位值——源站 control 里常出现
         # Architecture 变成 "1.3.0"、Version 变成 "120Hz" 之类，Sileo 遇到不认识的架构
@@ -658,10 +658,18 @@ def main():
             lines.append('Author: ' + str(ov['author']))
             lines = [line for line in lines if not line.startswith('Maintainer: ')]
             lines.append('Maintainer: ' + str(ov['author']))
-        # 管理台里把插件移动到某个分类目录后，源索引的 Section 同步改成该分类
-        if ov.get('section'):
+        # 管理台里把插件移动到某个分类目录后，源索引的 Section 同步改成该分类。
+        # 与 CF Worker 一致：section 缺省时退回 cats[0]，再缺省就保留 control 原值。
+        cats_ov = ov.get('cats') or []
+        if isinstance(cats_ov, str):
+            try:
+                cats_ov = json.loads(cats_ov.replace("'", '"'))
+            except Exception:
+                cats_ov = [cats_ov] if cats_ov.strip() else []
+        sec_ov = ov.get('section') or (cats_ov[0] if cats_ov else '')
+        if sec_ov:
             lines = [line for line in lines if not line.startswith('Section: ')]
-            lines.append('Section: ' + str(ov['section']))
+            lines.append('Section: ' + str(sec_ov))
 
         # 兜底：早期版本把 @@RCBTN{...}@@ 按钮标记写进了纯文本摘要，索引里可能还残留一行。
         # 重建时统一清掉；清空后就是空描述，直接删掉该行，别让列表页显示一段 JSON。
