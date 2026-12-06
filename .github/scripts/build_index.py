@@ -1,4 +1,4 @@
-# script version v2.63
+# script version v2.64
 # -*- coding: utf-8 -*-
 """Build the APT Packages index from debs/.
 Shared by .github/workflows/release.yml (commits the result back to the repo)
@@ -26,8 +26,8 @@ def strip_btn_tokens(s):
     if cut >= 0:
         t = t[:cut].strip()
     return t
-ICON_BASE = 'https://ynyy0.github.io/icons/'
-DEFAULT_ICON = 'https://ynyy0.github.io/CydiaIcon.png'
+ICON_BASE = 'https://ynyy.xbcxbc.cn/icons/'
+DEFAULT_ICON = 'https://ynyy.xbcxbc.cn/CydiaIcon.png'
 META_FILE = ROOT / 'repo-meta.json'
 SITE_BASE = ICON_BASE[:-len('/icons/')] if ICON_BASE.endswith('/icons/') else ICON_BASE
 
