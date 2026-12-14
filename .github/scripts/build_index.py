@@ -1,4 +1,4 @@
-# script version v2.71
+# script version v2.72
 # -*- coding: utf-8 -*-
 """Build the APT Packages index from debs/.
 Shared by .github/workflows/release.yml (commits the result back to the repo)
